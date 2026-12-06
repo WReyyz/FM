@@ -50,14 +50,22 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* ---------- Shell ---------- */
 .shell{display:flex;min-height:100vh}
-.side{width:250px;background:var(--rail);color:var(--rail-tx);position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;flex:none;z-index:30}
+.side{width:250px;background:var(--rail);color:var(--rail-tx);position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;flex:none;z-index:30;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.16) transparent}
+.side::-webkit-scrollbar{width:6px}
+.side::-webkit-scrollbar-track{background:transparent}
+.side::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:99px}
+.side::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28)}
 .brand{padding:22px 20px 14px;color:#fff;font:600 19px var(--fc);display:flex;align-items:center;gap:10px}
 .brand b{width:12px;height:12px;border-radius:50%;background:var(--sig);display:inline-block}
 .nav{padding:8px 10px;display:grid;gap:2px;align-content:start;flex:1}
-.nav .grp{font-size:12px;color:#7d979c;padding:14px 10px 4px}
-.nav button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;color:var(--rail-tx);font-size:14.5px}
-.nav button:hover{background:rgba(255,255,255,.07)}
+.nav .grp{font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:#728e94;padding:14px 12px 5px}
+.nav button{all:unset;cursor:pointer;display:flex;gap:11px;align-items:center;padding:9px 12px;border-radius:10px;color:var(--rail-tx);font-size:14px;font-weight:500;line-height:1.25;transition:background .15s ease,color .15s ease}
+.nav button .nav-ic{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:#87a6ac;transition:color .15s ease}
+.nav button .nav-ic svg{width:18px;height:18px;display:block}
+.nav button:hover{background:rgba(255,255,255,.07);color:#eef6f7}
+.nav button:hover .nav-ic{color:#dcecef}
 .nav button.on{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 3px 0 0 var(--sig)}
+.nav button.on .nav-ic{color:var(--sig)}
 .nav button:focus-visible{outline:3px solid var(--sig)}
 .me{padding:14px 18px;border-top:1px solid rgba(255,255,255,.1);font-size:13px}
 .me b{color:#fff;display:block}

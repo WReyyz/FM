@@ -1282,15 +1282,39 @@ async function pageAkun(p) {
 }
 
 /* =============== SHELL, LOGIN, ROUTER =============== */
+const NAV_ICONS = {
+  dash: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  incoming: '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+  ppc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/>',
+  eng: '<path d="M12 2v3"/><circle cx="12" cy="7.5" r="2.5"/><path d="m10 9.5-4.5 11.5"/><path d="m14 9.5 4.5 11.5"/><path d="M6 16h12"/>',
+  proc: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/>',
+  prj: '<path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M2 21h20"/><path d="M9 7h6"/><path d="M9 11h6"/><path d="M9 15h6"/>',
+  ops: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  insp: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+  vendor: '<circle cx="12" cy="8.5" r="5.5"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  master: '<line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor" stroke="none"/>',
+  holidays: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/>',
+  settings: '<path d="M12 3v18"/><path d="M8 21h8"/><path d="M5 7h14"/><path d="m5 7-2.5 6a3 3 0 0 0 5 0L5 7Z"/><path d="m19 7-2.5 6a3 3 0 0 0 5 0L19 7Z"/>',
+  akun: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.5" r="3"/><path d="M6.8 18.4a6 6 0 0 1 10.4 0"/>',
+};
+
+function navIcon(k) {
+  const s = h('span', { class: 'nav-ic', 'aria-hidden': 'true' });
+  s.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${NAV_ICONS[k] || ''}</svg>`;
+  return s;
+}
+
 const PAGES = {
-  dash: ['Dashboard', '◧', pageDash], search: ['Project Search', '⌕', pageSearch],
-  incoming: ['Manager Inbox', '⇢', pageIncoming],
-  ops: ['Operations', '⑤', (p) => entityPage('ops', p)], insp: ['Field Inspections', '✓', (p) => entityPage('insp', p)],
-  ppc: ['PPC', '①', (p) => entityPage('ppc', p)], eng: ['Engineering', '②', (p) => entityPage('eng', p)],
-  proc: ['Procurement', '③', (p) => entityPage('proc', p)], prj: ['Project', '④', (p) => entityPage('prj', p)],
-  vendor: ['Vendor Performance', '★', pageVendor],
-  users: ['Users', '☰', (p) => entityPage('users', p)], master: ['Dropdown Lists', '▤', async (p) => { try { if (await api('masterSeed')) await loadRefs(); } catch (_) {} await entityPage('master', p); }],
-  holidays: ['Holidays', '▦', (p) => entityPage('holidays', p)], settings: ['Scoring Weights', '⚖', pageSettings], akun: ['My Account', '☺', pageAkun],
+  dash: ['Dashboard', pageDash], search: ['Project Search', pageSearch],
+  incoming: ['Manager Inbox', pageIncoming],
+  ops: ['Operations', (p) => entityPage('ops', p)], insp: ['Field Inspections', (p) => entityPage('insp', p)],
+  ppc: ['PPC', (p) => entityPage('ppc', p)], eng: ['Engineering', (p) => entityPage('eng', p)],
+  proc: ['Procurement', (p) => entityPage('proc', p)], prj: ['Project', (p) => entityPage('prj', p)],
+  vendor: ['Vendor Performance', pageVendor],
+  users: ['Users', (p) => entityPage('users', p)], master: ['Dropdown Lists', async (p) => { try { if (await api('masterSeed')) await loadRefs(); } catch (_) {} await entityPage('master', p); }],
+  holidays: ['Holidays', (p) => entityPage('holidays', p)], settings: ['Scoring Weights', pageSettings], akun: ['My Account', pageAkun],
 };
 
 function menuFor() {
@@ -1309,10 +1333,12 @@ function renderShell() {
   app.innerHTML = '';
   const side = h('aside', { class: 'side', id: 'side' },
     h('div', { class: 'brand' }, h('b'), B.refs.settings.app_title || 'Facility Management'),
-    h('nav', { class: 'nav' }, menuFor().map(([g, k]) => [g ? h('div', { class: 'grp' }, g) : null, h('button', { 'data-k': k, onclick: () => { go(k); side.classList.remove('open'); scrim.classList.remove('open'); } }, h('span', { 'aria-hidden': 'true' }, PAGES[k][1]), PAGES[k][0])])),
+    h('nav', { class: 'nav' }, menuFor().map(([g, k]) => [g ? h('div', { class: 'grp' }, g) : null, h('button', { 'data-k': k, onclick: () => { go(k); side.classList.remove('open'); scrim.classList.remove('open'); } }, navIcon(k), h('span', {}, PAGES[k][0]))])),
     h('div', { class: 'me' }, h('b', {}, B.user.nama), h('span', {}, roleLabel(B.user.role)), h('div', { style: 'margin-top:8px' }, h('button', { class: 'btn sm', onclick: () => doLogout() }, 'Sign out'))));
   const scrim = h('div', { class: 'scrim', onclick: () => { side.classList.remove('open'); scrim.classList.remove('open'); } });
-  const top = h('div', { class: 'top' }, h('button', { 'aria-label': 'Menu', onclick: () => { side.classList.add('open'); scrim.classList.add('open'); } }, '☰'), h('span', { id: 'ttl' }, 'Facility Management'));
+  const menuBtn = h('button', { 'aria-label': 'Menu', onclick: () => { side.classList.add('open'); scrim.classList.add('open'); } });
+  menuBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+  const top = h('div', { class: 'top' }, menuBtn, h('span', { id: 'ttl' }, 'Facility Management'));
   app.append(h('div', { class: 'shell' }, side, scrim, h('div', { style: 'flex:1;min-width:0' }, top, h('main', { class: 'main', id: 'main' }))));
 }
 
@@ -1326,7 +1352,7 @@ async function go(k) {
   S.reload = null;
   S.nav = (S.nav || 0) + 1;
   window.scrollTo(0, 0);
-  try { await PAGES[k][2](main); } catch (e) { toast(e.message, 1); }
+  try { await PAGES[k][1](main); } catch (e) { toast(e.message, 1); }
 }
 
 function loginArt() {
